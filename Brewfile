@@ -47,7 +47,7 @@ brew "libpq"
 brew "pandoc"
 brew "hugo"
 
-# keychain offline recovery — see bin/.local/bin/re-dump
+# keychain offline recovery
 tap "moond4rk/tap"
 cask "moond4rk/tap/keychainbreaker"
 
@@ -63,8 +63,8 @@ brew "rtk"
 brew "taplo"
 brew "marksman"
 
-# cask "bruno"
-# cask "coconutbattery"
+cask "bruno"
+cask "coconutbattery"
 cask "fanckush/solodisplay/solodisplay"
 cask "font-jetbrains-mono-nerd-font"
 cask "hammerspoon"
