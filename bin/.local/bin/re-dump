@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Regenerate the plaintext vault from the sealed November keychain.
+# Requires: keychainbreaker (brew install moond4rk/tap/keychainbreaker)
+# Usage: re-dump [output.json] (default: ~/Desktop/vault.json)
+# Story: iger.dev/posts/recovering-keychain-after-time-machine-restore
+set -euo pipefail
+
+SALT="FE5EFD8FCA663F7F84E23E1E3D687AA663FF3E52"
+ENT="$HOME/.local/share/keychain-recovery/$SALT"
+KC="$HOME/Library/Keychains/login_renamed_1.keychain-db"
+
+if [ ! -f "$ENT" ]; then
+  echo "missing entropy file: $ENT"
+  echo "restore from your password manager (note: 'keychain entropy FE5EFD8F'), then retry:"
+  echo "  pbpaste | base64 -d > \"$ENT\" && chmod 600 \"$ENT\""
+  exit 1
+fi
+[ -f "$KC" ] || { echo "missing sealed keychain: $KC"; exit 1; }
+command -v keychainbreaker >/dev/null || {
+  echo "keychainbreaker not installed: brew install moond4rk/tap/keychainbreaker"
+  exit 1
+}
+
+out="${1:-$HOME/Desktop/vault.json}"
+keychainbreaker dump -f "$KC" --entropy "$ENT" -o "$out"
+echo
+echo "wrote $out"
+echo "That file is ALL your secrets in plaintext - extract what you need, then delete it"

@@ -47,6 +47,10 @@ brew "libpq"
 brew "pandoc"
 brew "hugo"
 
+# keychain offline recovery — see bin/.local/bin/re-dump
+tap "moond4rk/tap"
+cask "moond4rk/tap/keychainbreaker"
+
 # version manager (node, ruby, python, java)
 brew "mise"
 brew "uv"
