@@ -5,6 +5,7 @@ clipboard-provider = "pasteboard"
 line-number = "relative"
 cursorline = true
 idle-timeout = 0
+auto-pairs = false # annoying to work with backticks
 
 [editor.cursor-shape]
 insert = "bar"
@@ -49,3 +50,6 @@ C-g = [
   ':set mouse true',
 ]
 C-b = ":echo %sh{git show --no-patch --format='%%h (%%an: %%ar): %%s' $(git blame -p %{buffer_name} -L%{cursor_line},+1 | head -1 | cut -d' ' -f1)}"
+
+[keys.normal.space]
+l = ":reflow"
