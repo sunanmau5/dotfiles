@@ -40,15 +40,6 @@ function g-sd() {
   git stash drop stash@{"${1:-0}"}
 }
 
-# codex
-function cx() {
-  codex --sandbox workspace-write "$@"
-}
-
-function cxs() {
-  codex --sandbox read-only "$@"
-}
-
 # caffeinate
 function cfi() {
   [[ -z "$1" ]] && { echo "Usage: cfi <command-here>"; return 1; }
