@@ -53,3 +53,8 @@ C-b = ":echo %sh{git show --no-patch --format='%%h (%%an: %%ar): %%s' $(git blam
 
 [keys.normal.space]
 l = ":reflow"
+
+# zen mode
+# https://elsewebdevelopment.com/writing-documentation-and-prose-in-markdown-using-helix/#creating-a-zen-mode
+[keys.normal.space.t]
+z = ":toggle gutters.line-numbers.min-width %sh{v=$(( ($(stty size < /dev/tty | cut -d' ' -f2) - 80) / 2 - 4 )); [ $v -gt 2 ] && echo $v || echo 3} 3"
