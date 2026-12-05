@@ -56,3 +56,26 @@ function b64d() {
   echo "$decoded"
   echo "${decoded#*:}"
 }
+
+function n-nb() {
+  local dir="$MENU_PATH/nasi-sudah-menjadi-bubur"
+  $EDITOR "$dir/$(date +%Y%m%d).md"
+}
+
+function n-ns() {
+  local dir="$MENU_PATH/session" today=$(date +%Y%m%d)
+  local existing=("$dir"/${today}_*.md(N))
+  if (( ${#existing} )); then
+    $EDITOR "${existing[1]}"
+    return
+  fi
+
+  # faster to use zsh glob
+  local nums=("$dir"/<->_<->.md(N:t:r))
+  local last=${${(On)nums#*_}[1]}
+  local n=$(( ${last:-0} + 1 ))
+  local file="$dir/${today}_${n}.md"
+  printf '# Session Notes - %s #%d\n\n## Before\n\n- \n\n---\n\n## During\n\n- \n' \
+    "$(date +%d.%m.%Y)" "$n" > "$file"
+  $EDITOR "$file"
+}
