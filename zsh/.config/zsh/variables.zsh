@@ -18,6 +18,7 @@ export OBS_ICLOUD_PATH="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Docume
 export OBS_LOCAL_PATH="$HOME/Documents/obsidian"
 export VAULT_PATH="$OBS_LOCAL_PATH/vault"
 export MENU_PATH="$OBS_ICLOUD_PATH/cloud-storage"
+export IGER_PATH="$DEV_HOME/projex/iger"
 export FFD_PROFILE_PATH="$HOME/Library/Application Support/Firefox/Profiles/b7e8k2ch.dev-edition-default"
 
 # common fd options

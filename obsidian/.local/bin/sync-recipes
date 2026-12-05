@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Sync recipes between the iger repo and the Obsidian vault.
+
+  sync-recipes iger obsidian [--dryrun]
+  sync-recipes obsidian iger [--dryrun]
+"""
+import os
+import pathlib
+import re
+import sys
+import textwrap
+import unicodedata
+
+try:
+    REPO = pathlib.Path(os.environ["IGER_PATH"]) / "content/recipes"
+    VAULT = pathlib.Path(os.environ["MENU_PATH"])
+    MENU = "menu.md"
+except KeyError as e:
+    sys.exit(f"sync-recipes: {e.args[0]} is not set (see variables.zsh)")
+MARK = re.compile(r"(\s*)([-*]|\d+\.) ")
+FRONT = re.compile(r"---\n(.*?)\n---\n+", re.S)
+
+
+def split_front(text):
+    m = FRONT.match(text)
+    return m.group(1), text[m.end():]
+
+
+def title_of(fm):
+    t = re.search(r"^title:\s*(.*)$", fm, re.M).group(1).strip()
+    if t in (">-", ">", "|"):  # multi-line YAML title
+        t = " ".join(l.strip() for l in re.search(r"^title:.*\n((?: +.*\n?)+)", fm, re.M).group(1).splitlines())
+    return t.strip('"')
+
+
+def unwrap(body, number):
+    """Join wrapped lines, number steps 1,2,3 or all 1."""
+    out, n = [], 0
+    for line in body.rstrip().splitlines():
+        line = line.rstrip()
+        if out and out[-1] and line and not MARK.match(line) and not line.startswith("#") and not out[-1].startswith("#"):
+            out[-1] += " " + line.strip()
+            continue
+        if re.match(r"\d+\. ", line):
+            n += 1
+            line = re.sub(r"^\d+\.", f"{n if number else 1}.", line)
+        elif line and not line.startswith(" "):
+            n = 0
+        out.append(line)
+    return out
+
+
+def wrap(lines):
+    out = []
+    for line in lines:
+        m = MARK.match(line)
+        indent = " " * len(m.group(0)) if m else ""
+        if line.startswith("#") or len(line) <= 80:
+            out.append(line)
+        else:
+            out += textwrap.wrap(line, 80, subsequent_indent=indent, break_long_words=False, break_on_hyphens=False)
+    return out
+
+
+def slugify(title):
+    ascii_ = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_.lower()).strip("-")
+
+
+def repo_recipes():
+    out = {}
+    for f in sorted(REPO.glob("*.md")):
+        if not f.name.startswith("_"):
+            fm, body = split_front(f.read_text())
+            out[title_of(fm)] = (f, fm, body)
+    return out
+
+
+def field(fm, key):
+    return re.search(rf"^{key}:\s*(.*)$", fm, re.M).group(1).strip('"')
+
+
+def read_menu():
+    """title -> category, from menu.md headings."""
+    menu, cat = {}, None
+    path = VAULT / MENU
+    for line in path.read_text().splitlines() if path.exists() else []:
+        if line.startswith("## "):
+            cat = line[3:].strip()
+        elif cat and (m := re.match(r"- \[\[(.+)\]\]", line)):
+            menu[m.group(1)] = cat
+    return menu
+
+
+def to_vault():
+    recipes = repo_recipes()
+    cats = {}
+    for title, (_, fm, body) in recipes.items():
+        yield VAULT / f"{title}.md", "\n".join(unwrap(body, True)) + "\n"
+        cats.setdefault(field(fm, "category"), []).append(title)
+    order = list(dict.fromkeys(list(read_menu().values()) + list(cats)))
+    lines = ["# Menu"]
+    for cat in (c for c in order if c in cats):
+        lines += ["", f"## {cat}", ""] + [f"- [[{t}]]" for t in sorted(cats[cat], key=str.casefold)]
+    yield VAULT / MENU, "\n".join(lines) + "\n"
+
+
+def to_repo():
+    existing = repo_recipes()
+    menu = read_menu()
+    for f in sorted(VAULT.glob("*.md")):
+        body = f.read_text()
+        if not re.search(r"^## Ingredients", body, re.M):
+            continue  # not a recipe
+        title = unicodedata.normalize("NFC", f.stem)  # macOS filenames are NFD
+        if title in existing:
+            path, fm, _ = existing[title]
+            if title in menu:
+                fm = re.sub(r"^category:.*$", f'category: "{menu[title]}"', fm, flags=re.M)
+        else:
+            cat = menu.get(title, "Main dish")  # not in menu.md: "Main dish"
+            path = REPO / f"{slugify(title)}.md"
+            fm = f'title: "{title}"\nslug: "{path.stem}"\ncategory: "{cat}"'
+        yield path, f"---\n{fm}\n---\n\n" + "\n".join(wrap(unwrap(body, False))) + "\n"
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--dryrun"]
+    jobs = {("iger", "obsidian"): to_vault, ("obsidian", "iger"): to_repo}
+    if tuple(args) not in jobs:
+        sys.exit(__doc__)
+    dry = "--dryrun" in sys.argv
+    for path, new in jobs[tuple(args)]():
+        old = path.read_text() if path.exists() else None
+        if old == new:
+            continue
+        print(f"{'(dryrun) ' if dry else ''}{'create' if old is None else 'update'}: {path.name}")
+        if not dry:
+            path.write_text(new)
+
+
+if __name__ == "__main__":
+    main()
