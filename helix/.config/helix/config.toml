@@ -51,6 +51,10 @@ C-g = [
 ]
 C-b = ":echo %sh{git show --no-patch --format='%%h (%%an: %%ar): %%s' $(git blame -p %{buffer_name} -L%{cursor_line},+1 | head -1 | cut -d' ' -f1)}"
 
+[keys.select]
+# system clipboard
+y = ["yank_to_clipboard", "normal_mode"]
+
 [keys.normal.space]
 l = ":reflow"
 
