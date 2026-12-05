@@ -8,3 +8,5 @@ opencode/.opencode/package-lock.json
 
 # secrets
 **/secrets.zsh
+
+**/.gitconfig.local
