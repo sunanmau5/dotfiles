@@ -2,7 +2,6 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
-    "DISABLE_AUTO_COMPACT": "1",
     "DISABLE_INSTALL_GITHUB_APP_COMMAND": "1",
     "DISABLE_TELEMETRY": "1"
   },
@@ -73,19 +72,18 @@
     "command": "sh ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "frontend-slides@frontend-slides": false,
     "typescript-lsp@claude-plugins-official": true,
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": true,
+    "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
-    "frontend-slides": {
+    "ponytail": {
       "source": {
-        "source": "git",
-        "url": "https://github.com/zarazhangrui/frontend-slides.git"
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
       }
     }
   },
-  "syntaxHighlightingDisabled": false,
   "effortLevel": "medium",
   "awaySummaryEnabled": false,
   "showClearContextOnPlanAccept": true,
@@ -94,9 +92,7 @@
   },
   "channelsEnabled": false,
   "totalTokensReminder": "countdown",
-  "disableAutoMode": "disable",
   "theme": "dark",
-  "autoCompactEnabled": false,
   "switchModelsOnFlag": false,
   "mcpServers": {
     "excalidraw": {
@@ -107,6 +103,14 @@
       ],
       "env": {
         "EXPRESS_SERVER_URL": "http://localhost:3000"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": false,
+        "sendNames": false
       }
     }
   }
