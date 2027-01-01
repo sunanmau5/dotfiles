@@ -28,14 +28,19 @@ language-servers = ["vscode-json-language-server"]
 name = "jsonc"
 language-servers = ["vscode-json-language-server"]
 
+[[language]]
+name = "javascript"
+formatter = { command = "dprint", args = ["fmt", "--stdin", "js"] }
+auto-format = true
+
 # TODO: go to definition perf is still ass
 [language-server.typescript-language-server.config]
 plugins = [
-  { name = "@vue/typescript-plugin", location = "/Users/sunan.maunakea/.local/share/mise/installs/node/lts/lib/node_modules/@vue/language-server", languages = [
+  { name = "@vue/typescript-plugin", location = "/Users/sunanrm/.local/share/mise/installs/node/lts/lib/node_modules/@vue/language-server", languages = [
     "vue",
   ] },
 ]
-tsserver = { path = "/Users/sunan.maunakea/.local/share/mise/installs/node/lts/lib/node_modules/typescript/lib" }
+tsserver = { path = "/Users/sunanrm/.local/share/mise/installs/node/lts/lib/node_modules/typescript/lib" }
 
 [language-server.vuels]
 command = "vue-language-server"
