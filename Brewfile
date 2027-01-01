@@ -58,6 +58,10 @@ brew "uv"
 # utils
 brew "npq"
 brew "rtk"
+brew "libfido2"
+brew "nmap"
+brew "exiftool"
+brew "ffmpeg"
 
 # language servers
 brew "taplo"
@@ -65,6 +69,7 @@ brew "marksman"
 
 # casks
 cask "bruno"
+cask "calibre"
 cask "coconutbattery"
 cask "fanckush/solodisplay/solodisplay"
 cask "font-jetbrains-mono-nerd-font"
@@ -77,6 +82,7 @@ cask "pearcleaner"
 cask "raycast"
 cask "rectangle"
 cask "shortcat"
+cask "sigil"
 cask "syncthing-app"
 cask "vlc"
 cask "whatsapp"
