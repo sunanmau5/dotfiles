@@ -11,11 +11,14 @@
   },
   "permissions": {
     "allow": [
-      "Read(//Users/sunan.maunakea/Developer/koppla-tech/**)",
-      "Read(//Users/sunan.maunakea/Developer/projex/**)",
-      "Read(//Users/sunan.maunakea/.dotfiles/**)",
-      "Read(//Users/sunan.maunakea/.dotfiles/nvim/.config/nvim/**)",
-      "Read(//Users/sunan.maunakea/.dotfiles/sskills/**)"
+      "Read(//Users/sunanrm/Developer/koppla/**)",
+      "Read(//Users/sunanrm/Developer/projex/**)",
+      "Read(//Users/sunanrm/.dotfiles/**)",
+      "Read(//Users/sunanrm/.dotfiles/nvim/.config/nvim/**)",
+      "Read(//Users/sunanrm/.dotfiles/sskills/**)",
+      "Read(//Users/sunanrm/Documents/obsidian/vault/**)",
+      "Read(//Users/sunanrm/Library/Mobile Documents/iCloud~md~obsidian/Documents/cloud-storage/**)",
+      "Read(//Users/sunanrm/Library/Application Support/Firefox/Profiles/b7e8k2ch.dev-edition-default/**)"
     ],
     "deny": [
       "Read(**/.env*)",
@@ -85,8 +88,21 @@
     }
   },
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 300000
+    }
+  },
   "awaySummaryEnabled": false,
   "showClearContextOnPlanAccept": true,
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": false,
+        "sendNames": false
+      }
+    }
+  },
   "voice": {
     "enabled": false
   },
@@ -106,17 +122,5 @@
       }
     }
   },
-  "pluginConfigs": {
-    "ponytail@ponytail": {
-      "options": {
-        "ledger": false,
-        "sendNames": false
-      }
-    }
-  },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": 300000
-    }
-  }
+  "model": "claude-opus-5-5"
 }
