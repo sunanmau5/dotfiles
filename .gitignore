@@ -10,3 +10,7 @@ opencode/.opencode/package-lock.json
 **/secrets.zsh
 
 **/.gitconfig.local
+
+# pi app data (auth, sessions)
+pi/.pi/agent/*
+!pi/.pi/agent/models.json

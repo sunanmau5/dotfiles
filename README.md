@@ -45,6 +45,7 @@ stow */
 | `cursor` / `vscode` / `zed` / `opencode` | Editor settings                       |
 | `codex`                                  | Codex settings                        |
 | `claude`                                 | Claude Code settings                  |
+| `pi`                                     | Pi agent, local LM Studio model       |
 | `sskills`                                | Shared Codex and Claude skills        |
 | `docker`                                 | Docker CLI config                     |
 | `firefox`                                | Arkenfox setup and cookie permissions |

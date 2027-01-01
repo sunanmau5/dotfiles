@@ -19,3 +19,4 @@ wrangler = { version = "4.129.0", allow_builds = [
 "npm:typescript-language-server" = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 "npm:@vue/language-server" = "latest"
+"npm:@earendil-works/pi-coding-agent" = "latest"
