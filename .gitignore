@@ -14,3 +14,4 @@ opencode/.opencode/package-lock.json
 # pi app data (auth, sessions)
 pi/.pi/agent/*
 !pi/.pi/agent/models.json
+!pi/.pi/agent/AGENTS.md
